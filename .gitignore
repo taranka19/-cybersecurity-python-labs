@@ -21,4 +21,4 @@ labs/lab01/data/*.csv
 labs/lab01/data/*.json
 *.sqlite3
 
-*.sqlite3
+.pytest_cache/
