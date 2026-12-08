@@ -11,7 +11,6 @@ from labs.lab05.analysis import CalculationError, NoCleanRowsError, analyze
 from labs.lab05.parsing import PageStructureError, load_raw_table
 from shared.student import VARIANT_NUMBER
 
-
 THRESHOLDS = {15: 500}  # варіант 15: час відповіді, мс
 OUTPUT_FILES = ("clean.csv", "rejected.csv", "group_summary.csv", "summary.json")
 
@@ -34,9 +33,7 @@ def write_outputs(output_dir: Path, result: dict) -> None:
     result["group_summary"].to_csv(
         output_dir / "group_summary.csv", index=False, encoding="utf-8", na_rep=""
     )
-    text = json.dumps(
-        result["summary"], ensure_ascii=False, indent=2, allow_nan=False
-    )
+    text = json.dumps(result["summary"], ensure_ascii=False, indent=2, allow_nan=False)
     (output_dir / "summary.json").write_text(text + "\n", encoding="utf-8")
 
 
@@ -49,9 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     output_dir: Path = args.output_dir
 
     # Захист попередніх результатів: цільовий каталог має бути порожнім або новим.
-    if output_dir.exists() and (
-        not output_dir.is_dir() or any(output_dir.iterdir())
-    ):
+    if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
         print(
             f"Помилка: каталог {output_dir} непорожній, запуск скасовано "
             "без перезапису. Вкажіть новий або порожній каталог.",
@@ -87,8 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         write_outputs(output_dir, result)
     except OSError as error:
         print(
-            f"Помилка запису в {output_dir}: {error.strerror}. "
-            "Результат неповний.",
+            f"Помилка запису в {output_dir}: {error.strerror}. Результат неповний.",
             file=sys.stderr,
         )
         return 1

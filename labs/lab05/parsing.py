@@ -47,7 +47,9 @@ def parse_page(html: str, source_file: str) -> list[dict]:
                 "source_file": source_file,
                 "card_index": index,
                 "record_id": (card.get("data-id") or "").strip(),
-                "observed_at": (time_el.get("datetime") or "").strip() if time_el else "",
+                "observed_at": (time_el.get("datetime") or "").strip()
+                if time_el
+                else "",
                 "group": _text(card, ".group"),
                 "x": _text(card, ".x"),
                 "y": _text(card, ".y"),

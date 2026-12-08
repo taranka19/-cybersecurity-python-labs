@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import date, datetime
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -48,7 +48,7 @@ def _parse_date(text: str) -> date | None:
     if not _DATE_RE.fullmatch(text):
         return None
     try:
-        return datetime.strptime(text, "%Y-%m-%d").date()
+        return date.fromisoformat(text)
     except ValueError:
         return None
 

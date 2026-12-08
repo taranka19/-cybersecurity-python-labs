@@ -98,7 +98,7 @@ def test_invalid_date_group_and_empty_id_rejected():
             ("", "group-1", "1", "1"),
         ]
     )
-    clean, rejected, quality = clean_data(raw)
+    clean, _, quality = clean_data(raw)
     assert clean.empty
     assert quality["rejected_count"] == 3
 
